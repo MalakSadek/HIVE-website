@@ -34,7 +34,7 @@ const teamMembers: Person[] = [
   },
   {
     name: "Eshan Varma",
-    role: "Visiting Researcher (Cornell University)",
+    role: "Affiliated Fellow",
     imageSrc: "/img/eshan-varma.jpeg",
     url: "https://www.linkedin.com/in/eshanv/",
   },

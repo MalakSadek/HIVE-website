@@ -16,13 +16,19 @@ const activities: Activity[] = [];
 
 const DEFAULT_ACTIVITIES: Activity[] = [
   {
+    text: "**HIVE CAI Lab** is delivering a community showcase with [Dr. Dorian Peters](https://www.dorian-peters.com/) from the [Leverhulme Centre for the Future of Intelligence](https://www.lcfi.ac.uk/) at the British HCI Conference [BritCHI](https://www.britchi.uk/) on how HCI frameworks age over time.",
+    href: "",
+    monthYear: "Oct 2026",
+    tag: "Research",
+  },
+  {
     text: "**Dr. Malak Sadek** delivered a session on why companies should be focusing on human-inspired AI and how this can impact trust and adoption at [Ramsac](https://www.ramsac.com/)'s AI Summit, hosted at [Dawn Capital](https://www.dawncapital.com/).",
     href: "https://www.linkedin.com/feed/foryou/?highlightedUpdateUrn=urn%3Ali%3Aactivity%3A7506031108455587840",
     monthYear: "Sept 2026",
     tag: "Outreach",
   },
   {
-    text: "**Dr. Malak Sadek** contributed a chapter titled 'Social Presence and AI-Mediated Communication' to the Palgrave Encyclopedia of Cyberpsychology.",
+    text: "**Dr. Malak Sadek** contributed a chapter titled 'Social Presence and AI-Mediated Communication' to the [Palgrave Encyclopedia of Cyberpsychology](https://link.springer.com/referencework/10.1007/978-3-031-52643-5).",
     href: "https://link.springer.com/rwe/10.1007/978-3-031-52643-5_282-1#citeas",
     monthYear: "Aug 2026",
     tag: "Research",
