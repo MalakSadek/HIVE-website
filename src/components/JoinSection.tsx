@@ -17,7 +17,13 @@ export function JoinSection() {
         <p className="max-w-3xl mx-auto text-sm md:text-base text-gray-800 mb-10">
           Interested in working at the intersection of HCI and conversational
           AI to shape user experiences and align with diverse values? Reach out
-          to us!
+          to us! 
+          <br />
+          <br />
+          We welcome new lab members that want to work on research and projects at the intersection of conversational AI and human values. Experience with empirical human/user research is preferred, as well as familiarity with computer science and AI. 
+          <br />
+          <br />
+          We focus primarily on human-computer interaction and design research, with less emphasis on solely technical, computational or quantitative approaches.
         </p>
 
         <div className="relative mt-12 w-full flex flex-col items-center">
@@ -139,7 +145,7 @@ export function JoinSection() {
                 .
               </p>
 
-              <div className="mt-8 mb-8 md:mb-0 grid grid-cols-2 gap-x-4 gap-y-10 items-center">
+              <div className="mt-20 mb-8 md:mb-0 grid grid-cols-2 gap-x-4 gap-y-20 items-center">
                 <div className="flex items-center justify-center">
                   <Image
                     src="/img/at.png"
@@ -188,14 +194,26 @@ export function JoinSection() {
                 Become a Lab Member
               </h3>
               <p className="text-sm md:text-base text-gray-800">
-                We welcome new lab members that want to work on research and projects
-                at the intersection of conversational AI, HCI, and human values.
-                Experience with empirical human/user research is preferred, as well
-                as familiarity with computer science and AI.
+                For MPhil and PhD students, please do not contact the lab directly, and apply through the University of Cambridge
+                webpages listed below.
                 <br />
                 <br />
                 For visiting researcher and student opportunities, as well as
-                postdoctoral positions, please contact Dr. Malak Sadek directly.
+                postdoctoral positions, please contact the lab directly using{" "} 
+                <a
+                  href="https://forms.cloud.microsoft/e/SKk280Hqnu"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-4 decoration-hiveDark hover:opacity-80"
+                >
+                  this form.
+                </a> 
+                <br />
+                <br />
+                Please note, we are currently only accepting students and visiting 
+                researchers who are funded through the University of Cambridge through
+                existing fellowships and scholarships, or are self-funding.  We cannot 
+                necessarily answer every email and we check them in batches.
               </p>
 
               <div className="space-y-4 mt-5">
