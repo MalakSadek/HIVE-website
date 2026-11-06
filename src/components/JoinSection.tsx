@@ -242,7 +242,7 @@ export function JoinSection() {
                     <svg
                       viewBox="0 0 20 20"
                       aria-hidden="true"
-                      className={`h-4 w-4 transition-transform ${
+                      className={`h-8 w-4 transition-transform ${
                         isMphilOpen ? "rotate-0" : "-rotate-90"
                       }`}
                       fill="none"
@@ -347,7 +347,7 @@ export function JoinSection() {
                     <svg
                       viewBox="0 0 20 20"
                       aria-hidden="true"
-                      className={`h-4 w-4 transition-transform ${
+                      className={`h-8 w-4 transition-transform ${
                         isPhdOpen ? "rotate-0" : "-rotate-90"
                       }`}
                       fill="none"
