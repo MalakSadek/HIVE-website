@@ -71,14 +71,14 @@ Content lives as typed arrays/objects at the top of each section component. Edit
 type Person = { name: string; role: string; imageSrc?: string; url?: string };
 ```
 
-Arrays: `teamMembers`, `collaborators`, `guestSpeakers`, `previousMembers`, `previousStudents`, plus `collaboratorInstitutions` (logos; optional `sizeClass`, `imageClassName`, `imageStyle` for per-logo tweaks).
+Arrays: `teamMembers` (core members only, shown large), `visitingResearchers`, `currentStudents`, `collaborators`, `guestSpeakers`, `previousMembers`, `previousStudents`, plus `collaboratorInstitutions` (logos; optional `sizeClass`, `imageClassName`, `imageStyle` for per-logo tweaks).
 
 - Titles go in `name` (`"Dr. "`, `"Prof. "`, `"Dr.-Ing. "`).
-- Visiting researchers: `"Visiting Researcher (Home University)"`.
+- Current visiting researchers (`visitingResearchers`): `role` is just their home institution(s), no "Visiting Researcher" prefix or brackets, e.g. `"University of Vienna"` or `"Cornell University, Accenture"` (the column heading supplies the title). When they move to `previousMembers`, use `"Visiting Researcher (Home University)"` there.
 - In `previousStudents`, prefix where they are now with `"Currently: "` — the renderer bolds that prefix.
 - Moving someone from current to past = move their object to the right array; keep their photo.
 - Photos go in `public/img/` and are rendered in a hexagon crop (`objectPosition: 50% 30%`), so use roughly square, face-centred images. Filenames are typically lowercase first name or `first-last` (`.jpg`/`.jpeg`/`.png`).
-- Grid placement for the last row is computed from array length (`mdColumns = 3`), so you don't need to adjust classes when adding/removing people.
+- `teamMembers` uses the large hexagon card (last-row grid placement is computed from array length, `mdColumns = 3`). Every other array renders compactly (`renderCompactPerson`: small hexagon, name and role to its right): `currentStudents` then `visitingResearchers` as full-width three-per-row grids, and collaborators/past people as two-column lists, so no layout classes need adjusting when adding/removing people. `visitingResearchers` and `currentStudents` are sorted by surname at render time (`bySurname`), so array order doesn't matter there.
 
 ### Activities — `src/components/ActivitiesSection.tsx`
 

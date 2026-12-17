@@ -28,33 +28,75 @@ const teamMembers: Person[] = [
   },
   {
     name: "Dr. Imane Chafi",
-    role: "Postdoctoral Researcher",
+    role: "Postdoctoral Researcher & Lab Manager",
     imageSrc: "/img/imane-chafi.jpg",
     url: "https://www.imanechafi.com/",
   },
-  {
-    name: "Eshan Varma",
-    role: "Affiliated Fellow",
-    imageSrc: "/img/eshan-varma.jpeg",
-    url: "https://www.linkedin.com/in/eshanv/",
-  },
+];
+
+const visitingResearchers: Person[] = [
   {
     name: "Dmytro Zhuk",
-    role: "Visiting Researcher (University of Vienna)",
+    role: "University of Vienna",
     imageSrc: "/img/dmytro.jpg",
     url: "https://www.linkedin.com/in/dmytro-zhuk/?locale=de",
   },
   {
     name: "Sara Singergy",
-    role: "Visiting Researcher (American University in Cairo)",
+    role: "American University in Cairo",
     imageSrc: "/img/sara-singergy.jpeg",
     url: "https://www.linkedin.com/in/sara-elsingergy/",
   },
   {
-    name: "Isabelle Kohout",
-    role: "Affiliated Fellow",
-    imageSrc: "/img/isabelle.png",
-    url: "https://www.linkedin.com/in/isabellekohout/",
+    name: "Eshan Varma",
+    role: "Cornell University, Accenture",
+    imageSrc: "/img/eshan-varma.jpeg",
+    url: "https://www.linkedin.com/in/eshanv/",
+  },
+  {
+    name: "Yihang Zhao",
+    role: "King's College London",
+    imageSrc: "/img/yihang-zhao.jpg",
+    url: "https://www.kcl.ac.uk/people/yihang-zhao",
+  },
+  {
+    name: "Haonan Ke",
+    role: "Technical University of Munich",
+    imageSrc: "/img/haonan-ke.jpg",
+    url: "https://www.linkedin.com/in/haonan-ke/",
+  },
+  {
+    name: "Yuying Tang",
+    role: "HKUST, Imperial College London, UAL",
+    imageSrc: "/img/yuying-tang.jpg",
+    url: "https://madeby-yuyingtang.github.io/",
+  },
+  {
+    name: "Darakhshan Nazir",
+    role: "Bentley University, Fulbright Scholar",
+    imageSrc: "/img/darakhshan-nazir.jpg",
+    url: "https://app.favikon.com/public/profile/darakhshan-nazir-674621260d30324b025f6d7e/",
+  },
+];
+
+const currentStudents: Person[] = [
+  {
+    name: "Kai Antar",
+    role: "MPhil Student",
+    imageSrc: "/img/kai-antar.jpg",
+    url: "https://www.linkedin.com/in/kai-antar/",
+  },
+  {
+    name: "Ishita Sarraf",
+    role: "MPhil Student",
+    imageSrc: "/img/ishita-sarraf.jpg",
+    url: "https://www.linkedin.com/in/ishita-sarraf?originalSubdomain=uk",
+  },
+  {
+    name: "Emmanuel Peruzzi",
+    role: "MPhil Student",
+    imageSrc: "/img/emmanuel-peruzzi.jpg",
+    url: "https://www.linkedin.com/in/emanuel-peruzzi/",
   },
 ];
 
@@ -70,12 +112,6 @@ const collaborators: Person[] = [
     role: "Professor in Design Engineering, Imperial College London",
     imageSrc: "/img/rafa.jpg",
     url: "https://www.linkedin.com/in/rafael-a-calvo/",
-  },
-  {
-    name: "Dr. Dorian Peters",
-    role: "Assistant Professor in Ethical Design, Leverhulme Centre for the Future of Intelligence",
-    imageSrc: "/img/dorian.png",
-    url: "https://www.lcfi.ac.uk/people/dorian-peters",
   },
   {
     name: "Dr.-Ing. Edyta Bogucka",
@@ -173,6 +209,12 @@ const previousMembers: Person[] = [
     imageSrc: "/img/ziwen-zhu.jpg",
     url: "https://www.ziwendesign.com/",
   },
+  {
+    name: "Dr. Dorian Peters",
+    role: "Assistant Professor in Ethical Design, Leverhulme Centre for the Future of Intelligence",
+    imageSrc: "/img/dorian.jpg",
+    url: "https://www.lcfi.ac.uk/people/dorian-peters",
+  },
 ];
 
 const previousStudents: Person[] = [
@@ -211,6 +253,12 @@ const previousStudents: Person[] = [
     role: "MPhil Student",
     imageSrc: "/img/sydney.jpg",
     url: "https://www.linkedin.com/in/sydney-nguyen-7329441b1/",
+  },
+  {
+    name: "Isabelle Kohout",
+    role: "MPhil Student",
+    imageSrc: "/img/isabelle.jpg",
+    url: "https://www.linkedin.com/in/isabellekohout/",
   },
 ];
 
@@ -266,20 +314,19 @@ const collaboratorInstitutions: Institution[] = [
   },
 ];
 
+const surname = (person: Person) => person.name.trim().split(" ").pop() ?? "";
+
+const bySurname = (people: Person[]) =>
+  [...people].sort(
+    (a, b) =>
+      surname(a).localeCompare(surname(b)) || a.name.localeCompare(b.name)
+  );
+
 export function TeamSection() {
   const mdColumns = 3;
   const lastTeamIndex = teamMembers.length - 1;
   const teamRemainder = teamMembers.length % mdColumns;
 
-  const lastCollaboratorIndex = collaborators.length - 1;
-  const collaboratorsRemainder = collaborators.length % mdColumns;
-
-  const lastGuestSpeakerIndex = guestSpeakers.length - 1;
-  const guestSpeakersRemainder = guestSpeakers.length % mdColumns;
-  const lastPreviousMemberIndex = previousMembers.length - 1;
-  const previousMembersRemainder = previousMembers.length % mdColumns;
-  const lastPreviousStudentIndex = previousStudents.length - 1;
-  const previousStudentsRemainder = previousStudents.length % mdColumns;
 
   const mdPlacementClass = (
     remainder: number,
@@ -304,7 +351,7 @@ export function TeamSection() {
         href={person.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="block relative w-28 h-24 sm:w-40 sm:h-36 md:w-44 md:h-40 lg:w-48 lg:h-44 overflow-hidden bg-hiveGray hexagon mb-3 text-hiveDark hover:text-hiveGold hover:opacity-95"
+        className="block relative w-28 h-24 sm:w-36 sm:h-32 md:w-40 md:h-36 lg:w-44 lg:h-40 overflow-hidden bg-hiveGray hexagon mb-3 text-hiveDark hover:text-hiveGold hover:opacity-95"
         aria-label={`Open LinkedIn profile for ${person.name}`}
       >
         {person.imageSrc ? (
@@ -312,7 +359,7 @@ export function TeamSection() {
             src={person.imageSrc}
             alt={person.name}
             fill
-            sizes="(max-width: 639px) 112px, (max-width: 1024px) 40vw, 192px"
+            sizes="(max-width: 639px) 112px, (max-width: 1024px) 40vw, 176px"
             className="object-cover"
             style={{ objectPosition: "50% 30%" }}
             priority={index < 2}
@@ -335,7 +382,7 @@ export function TeamSection() {
       </a>
     ) : (
       <div
-        className="relative w-28 h-24 sm:w-40 sm:h-36 md:w-44 md:h-40 lg:w-48 lg:h-44 overflow-hidden bg-hiveGray hexagon mb-3"
+        className="relative w-28 h-24 sm:w-36 sm:h-32 md:w-40 md:h-36 lg:w-44 lg:h-40 overflow-hidden bg-hiveGray hexagon mb-3"
         aria-hidden="true"
       >
         {person.imageSrc ? (
@@ -343,7 +390,7 @@ export function TeamSection() {
             src={person.imageSrc}
             alt={person.name}
             fill
-            sizes="(max-width: 639px) 112px, (max-width: 1024px) 40vw, 192px"
+            sizes="(max-width: 639px) 112px, (max-width: 1024px) 40vw, 176px"
             className="object-cover"
             style={{ objectPosition: "50% 30%" }}
             priority={index < 2}
@@ -393,6 +440,83 @@ export function TeamSection() {
     );
   };
 
+  const renderRole = (role: string) =>
+    role.startsWith("Currently:") ? (
+      <>
+        <strong>Currently:</strong>
+        {role.slice("Currently:".length)}
+      </>
+    ) : (
+      role
+    );
+
+  const renderCompactPerson = (person: Person) => {
+    const content = (
+      <>
+        <span className="relative block shrink-0 w-16 h-14 md:w-20 md:h-[4.375rem] overflow-hidden bg-hiveGray hexagon">
+          {person.imageSrc ? (
+            <Image
+              src={person.imageSrc}
+              alt=""
+              fill
+              sizes="80px"
+              className="object-cover"
+              style={{ objectPosition: "50% 30%" }}
+            />
+          ) : null}
+          <svg
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full z-10 pointer-events-none text-hiveDark transition-colors group-hover:text-hiveGold"
+          >
+            <polygon
+              points="25,0 75,0 100,50 75,100 25,100 0,50"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              vectorEffect="non-scaling-stroke"
+            />
+          </svg>
+        </span>
+
+        <span className="min-w-0">
+          <span className="block text-sm md:text-base font-medium leading-snug text-hiveDark transition-colors group-hover:text-hiveGold">
+            {person.name}
+          </span>
+          <span className="block text-xs md:text-sm leading-snug text-gray-700">
+            {renderRole(person.role)}
+          </span>
+        </span>
+      </>
+    );
+
+    const rowClassName = "group flex items-center gap-3 sm:gap-4 lg:gap-3";
+
+    return (
+      <li key={person.name}>
+        {person.url ? (
+          <a
+            href={person.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${rowClassName} rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30`}
+          >
+            {content}
+          </a>
+        ) : (
+          <div className={rowClassName}>{content}</div>
+        )}
+      </li>
+    );
+  };
+
+  const compactTwoColumnList = "grid grid-cols-1 gap-y-5 md:grid-cols-2 md:gap-x-12";
+  const compactThreeColumnList =
+    "grid grid-cols-1 gap-y-5 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-3 lg:gap-x-4";
+  const compactColumnHeading =
+    "mb-6 border-b-2 border-hiveGold pb-2 text-xl md:text-2xl font-normal tracking-tight text-hiveDark";
+
   return (
     <section id="team" className="bg-white pt-8 pb-8 md:pb-10">
       <Container>
@@ -400,7 +524,7 @@ export function TeamSection() {
           Team
         </h2>
 
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-2 sm:gap-10 md:grid-cols-6 mb-16">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-2 sm:gap-10 md:grid-cols-6 mb-14">
           {(teamMembers.length ? teamMembers : new Array(3).fill(null)).map(
             (person, index) =>
               renderPerson(
@@ -411,25 +535,33 @@ export function TeamSection() {
           )}
         </div>
 
+        <div className="mb-12">
+          <h3 className={compactColumnHeading}>Current Students</h3>
+          {currentStudents.length ? (
+            <ul className={compactThreeColumnList}>
+              {bySurname(currentStudents).map(renderCompactPerson)}
+            </ul>
+          ) : (
+            <p className="text-sm text-gray-700">
+              No current students are listed yet.
+            </p>
+          )}
+        </div>
+
+        <div className="mb-16">
+          <h3 className={compactColumnHeading}>Current Visiting Researchers</h3>
+          <ul className={compactThreeColumnList}>
+            {bySurname(visitingResearchers).map(renderCompactPerson)}
+          </ul>
+        </div>
+
         <h3 className="text-2xl md:text-3xl lg:text-4xl font-semibold tracking-tight text-hiveDark mb-10 text-center">
           Collaborators
         </h3>
 
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-2 sm:gap-10 md:grid-cols-6 mb-0">
-          {(
-            collaborators.length ? collaborators : new Array(3).fill(null)
-          ).map((person, index) =>
-            renderPerson(
-              (person ?? { name: "", role: "" }),
-              index,
-              mdPlacementClass(
-                collaboratorsRemainder,
-                index,
-                lastCollaboratorIndex
-              )
-            )
-          )}
-        </div>
+        <ul className={compactTwoColumnList}>
+              {collaborators.map(renderCompactPerson)}
+            </ul>
 
         <div className="mt-12">
           <div className="grid grid-cols-2 items-center justify-items-center gap-x-6 gap-y-8 sm:flex sm:flex-wrap sm:justify-center sm:gap-x-12 xl:hidden">
@@ -503,49 +635,17 @@ export function TeamSection() {
               Guest Speakers
             </h4>
 
-            <div
-              id="guest-speakers"
-              className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-2 sm:gap-10 md:grid-cols-6 mb-0"
-            >
-              {(guestSpeakers.length
-                ? guestSpeakers
-                : new Array(3).fill(null)
-              ).map((person, index) =>
-                renderPerson(
-                  (person ?? { name: "", role: "" }),
-                  index,
-                  mdPlacementClass(
-                    guestSpeakersRemainder,
-                    index,
-                    lastGuestSpeakerIndex
-                  )
-                )
-              )}
-            </div>
+            <ul id="guest-speakers" className={compactTwoColumnList}>
+              {guestSpeakers.map(renderCompactPerson)}
+            </ul>
 
             <h4 className="mt-12 mb-10 text-xl md:text-2xl lg:text-3xl font-normal tracking-tight text-hiveDark text-center">
               Previous Collaborators & Members
             </h4>
 
-            <div
-              id="previous-members"
-              className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-2 sm:gap-10 md:grid-cols-6 mb-0"
-            >
-              {(previousMembers.length
-                ? previousMembers
-                : new Array(3).fill(null)
-              ).map((person, index) =>
-                renderPerson(
-                  (person ?? { name: "", role: "" }),
-                  index,
-                  mdPlacementClass(
-                    previousMembersRemainder,
-                    index,
-                    lastPreviousMemberIndex
-                  )
-                )
-              )}
-            </div>
+            <ul id="previous-members" className={compactTwoColumnList}>
+              {previousMembers.map(renderCompactPerson)}
+            </ul>
 
             <PastMembersToggle
               title="Previous Students"
@@ -554,25 +654,9 @@ export function TeamSection() {
               className="mt-12"
               buttonClassName="text-xl md:text-2xl lg:text-3xl font-normal tracking-tight"
             >
-              <div
-                id="previous-students"
-                className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-2 sm:gap-10 md:grid-cols-6 mb-0"
-              >
-                {(previousStudents.length
-                  ? previousStudents
-                  : new Array(3).fill(null)
-                ).map((person, index) =>
-                  renderPerson(
-                    (person ?? { name: "", role: "" }),
-                    index,
-                    mdPlacementClass(
-                      previousStudentsRemainder,
-                      index,
-                      lastPreviousStudentIndex
-                    )
-                  )
-                )}
-              </div>
+              <ul id="previous-students" className={compactTwoColumnList}>
+              {previousStudents.map(renderCompactPerson)}
+            </ul>
             </PastMembersToggle>
           </div>
         </PastMembersToggle>
