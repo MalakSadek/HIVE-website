@@ -81,6 +81,12 @@ const visitingResearchers: Person[] = [
 
 const currentStudents: Person[] = [
   {
+    name: "Hana Ahmed-Mahmoud",
+    role: "MPhil Student",
+    imageSrc: "/img/hana-ahmed-mahmoud.jpg",
+    url: "https://www.linkedin.com/in/hana-ahmed-mahmoud/",
+  },
+  {
     name: "Kai Antar",
     role: "MPhil Student",
     imageSrc: "/img/kai-antar.jpg",
@@ -97,6 +103,12 @@ const currentStudents: Person[] = [
     role: "MPhil Student",
     imageSrc: "/img/emmanuel-peruzzi.jpg",
     url: "https://www.linkedin.com/in/emanuel-peruzzi/",
+  },
+  {
+    name: "Yan Zhang",
+    role: "MPhil Student",
+    imageSrc: "/img/yan-zhang.jpg",
+    url: "https://www.linkedin.com/in/%E5%B2%A9-%E5%BC%A0-047bb0257/",
   },
 ];
 
