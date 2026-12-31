@@ -110,6 +110,12 @@ const currentStudents: Person[] = [
     imageSrc: "/img/yan-zhang.jpg",
     url: "https://www.linkedin.com/in/%E5%B2%A9-%E5%BC%A0-047bb0257/",
   },
+  {
+    name: "Saf Greenwood",
+    role: "MPhil Student",
+    imageSrc: "/img/saf-greenwood.jpg",
+    url: "https://www.linkedin.com/in/saf-greenwood/",
+  },
 ];
 
 const collaborators: Person[] = [
